@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Org profile banner. Render: banner.html?dark or ?light at 1600x640, device scale 2 (render.sh). -->
+<html><head><meta charset="utf-8">
+<script>document.documentElement.dataset.theme = location.search.includes('light') ? 'light' : 'dark'</script>
+<style>
+@font-face { font-family: Manrope; src: url("../../barestate-lp/public/quiet-wonder-fonts/Manrope-Variable.ttf"); font-weight: 200 800; }
+@font-face { font-family: "Instrument Serif"; src: url("../../barestate-lp/public/quiet-wonder-fonts/InstrumentSerif-Regular.ttf"); }
+/* k: 1600px art shown in GitHub's 896px column, so k x site px = site size on screen (40x28 mark, 12px gap, 28px type, 2px tracking). */
+:root { --k: 1.786; }
+html, body { margin: 0; width: 1600px; height: 640px; overflow: hidden; }
+.frame { position: relative; width: 1600px; height: 640px; overflow: hidden; font-family: Manrope, sans-serif; }
+.art { position: absolute; left: 0; top: 0; }
+.wash { position: absolute; inset: 0; }
+.copy { position: absolute; left: 88px; top: 64px; }
+.brand { display: flex; align-items: center; gap: calc(12px * var(--k)); font: 400 calc(28px * var(--k))/calc(36px * var(--k)) Manrope; letter-spacing: calc(2px * var(--k)); }
+.brand img { width: calc(40px * var(--k)); height: calc(28px * var(--k)); display: block; }
+h1 { margin: 52px 0 0; font: 400 112px/1.04 "Instrument Serif"; letter-spacing: -.02em; }
+svg.ov { position: absolute; inset: 0; width: 1600px; height: 640px; }
+.card { position: absolute; padding: 18px 28px 20px; border-radius: 20px; font: 500 42px/1.2 Manrope; letter-spacing: -.005em; white-space: nowrap; }
+.cursor { position: absolute; width: calc(88px * var(--s)); height: calc(64px * var(--s)); --s: 1.786; }
+
+/* Afterglow: dusk landscape, site hero wash, ivory type, inverse Lift, pale copper target */
+[data-theme=dark] .lift.ink { display: none; }
+[data-theme=dark] .wash { background: linear-gradient(90deg, rgba(13,31,31,.72), rgba(13,31,31,.28) 46%, rgba(13,31,31,0) 78%); }
+[data-theme=dark] .frame { color: #fbfaf4; --copper: #e5c5a9; --key: rgba(9,23,23,.5); }
+[data-theme=dark] .card { background: rgba(9,23,23,.84); box-shadow: inset 0 0 0 1.5px rgba(251,250,244,.2); }
+
+/* Daylight: day landscape, site Daylight hero wash, deep petrol type, original Lift, copper target */
+[data-theme=light] .lift.ivory { display: none; }
+[data-theme=light] .wash { background: linear-gradient(90deg, #f7f5efe8, #f7f5ef33 68%, transparent); -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%); }
+[data-theme=light] .frame { color: #091717; --copper: #b66a48; --key: transparent; }
+[data-theme=light] .card { background: rgba(251,250,244,.92); box-shadow: inset 0 0 0 1.5px rgba(9,23,23,.12); }
+</style></head>
+<body><div class="frame">
+  <img class="art" id="art" alt="">
+  <div class="wash"></div>
+  <div class="copy">
+    <div class="brand">
+      <img class="lift ivory" src="../../barestate-lp/public/quiet-wonder/original-lift-inverse.svg" alt="">
+      <img class="lift ink" src="../../barestate-lp/public/quiet-wonder/original-lift.svg" alt="">
+      <span>barestate</span>
+    </div>
+    <h1>From what you see<br>to where you act.</h1>
+  </div>
+  <svg class="ov" id="ov"></svg>
+  <div class="card" id="card">Find the island.</div>
+  <!-- Brand Atom pointer: exact arrow path and copper label box from quiet-wonder/atom-cursor.svg; label set in Manrope 500. -->
+  <svg class="cursor" id="cursor" viewBox="0 0 88 64"><path d="M4 3L7 32L17 22L28 20Z" fill="#091717" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="32" width="62" height="26" rx="4" fill="#9F5B34"/><text x="51" y="49.2" text-anchor="middle" fill="#FBFAF4" font-family="Manrope" font-size="12" font-weight="500">Atom</text></svg>
+</div>
+<script>
+const theme = document.documentElement.dataset.theme;
+const Q = '../../barestate-lp/dist/quiet-wonder/';
+// One island per scene, measured on the 2200x1467 sources: [x0, y0, x1, y1] in source px.
+const P = {
+  dark:  { src: 'afterglow-landscape.webp', box: [1640, 1188, 2010, 1272] },
+  light: { src: 'daylight-clean.webp',      box: [1598, 1108, 2070, 1198] },
+}[theme];
+const s = 0.78, T = { x: 1330, y: 540 };   // art scale; island centre lands on T in both themes
+const [x0, y0, x1, y1] = P.box;
+const ox = (x0 + x1) / 2 * s - T.x, oy = (y0 + y1) / 2 * s - T.y;
+const art = document.getElementById('art');
+art.src = Q + P.src; art.style.width = 2200 * s + 'px'; art.style.left = -ox + 'px'; art.style.top = -oy + 'px';
+if (ox < 0 || oy < 0 || ox > 2200 * s - 1600 || oy > 1467 * s - 640) document.title = 'ART OUT OF RANGE';
+// Copper target: four corner brackets around the island, a short leader from the instruction.
+const pad = 22, arm = 28;
+const L = x0 * s - ox - pad, R = x1 * s - ox + pad, Tp = y0 * s - oy - pad, B = y1 * s - oy + pad;
+const br = (x, y, dx, dy) => `M${x + dx * arm} ${y}H${x}V${y + dy * arm}`;
+const card = document.getElementById('card'), gap = 60;
+card.style.left = L - gap - card.offsetWidth + 'px'; card.style.top = T.y - card.offsetHeight / 2 + 'px';
+// --key: a petrol keyline under the brackets in Afterglow, where the right pair crosses the sun's reflection.
+document.getElementById('ov').innerHTML = `
+  <path d="${br(L, Tp, 1, 1)} ${br(R, Tp, -1, 1)} ${br(L, B, 1, -1)} ${br(R, B, -1, -1)}" stroke="var(--key)" stroke-width="7" stroke-linecap="square" fill="none"/>
+  <g stroke="var(--copper)" fill="none" stroke-width="4" stroke-linecap="square">
+    <path d="${br(L, Tp, 1, 1)} ${br(R, Tp, -1, 1)} ${br(L, B, 1, -1)} ${br(R, B, -1, -1)}"/>
+    <path d="M${L - gap} ${T.y}H${L - 12}" stroke-width="2"/>
+  </g>
+  <circle cx="${L - 12}" cy="${T.y}" r="4.5" fill="var(--copper)"/>`;
+// Pointer tip (4,3 in the cursor's box) rests on the island's top edge, just left of centre, with the label hanging below.
+const cur = document.getElementById('cursor'), cs = 1.786;
+cur.style.left = T.x - 20 - 4 * cs + 'px'; cur.style.top = y0 * s - oy + 2 - 3 * cs + 'px';
+</script>
+</body></html>

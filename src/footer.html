@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Org profile footer strip: the banner's own scene, far ridge band, Lift mark alone. Render: ?dark or ?light at 1600x320, device scale 2. -->
+<html><head><meta charset="utf-8">
+<script>document.documentElement.dataset.theme = location.search.includes('light') ? 'light' : 'dark'</script>
+<style>
+html, body { margin: 0; width: 1600px; height: 320px; overflow: hidden; }
+.frame { position: relative; width: 1600px; height: 320px; overflow: hidden; }
+.art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 56%; }
+.wash { position: absolute; inset: 0; }
+/* 71.4x50 here shows at the site's 40x28 mark size in GitHub's 896px column. */
+.lift { position: absolute; left: 50%; top: 34%; width: 71.4px; height: 50px; transform: translate(-50%, -50%); }
+
+/* Washes are the site hero's stacked (mobile) washes, landing.css:240 (Afterglow) and :366 (Daylight). */
+[data-theme=dark] .art.day, [data-theme=dark] .lift.ink { display: none; }
+[data-theme=dark] .wash { background: linear-gradient(180deg, #102c2bd4 0%, #102c2b48 55%, #102c2b22 100%); }
+[data-theme=light] .art.dusk, [data-theme=light] .lift.ivory { display: none; }
+[data-theme=light] .wash { background: linear-gradient(180deg, #f7f5efcc, #f7f5ef11 56%, transparent); }
+</style></head>
+<body><div class="frame">
+  <img class="art dusk" src="../../barestate-lp/dist/quiet-wonder/afterglow-landscape.webp" alt="">
+  <img class="art day" src="../../barestate-lp/dist/quiet-wonder/daylight-clean.webp" alt="">
+  <div class="wash"></div>
+  <img class="lift ivory" src="../../barestate-lp/public/quiet-wonder/original-lift-inverse.svg" alt="">
+  <img class="lift ink" src="../../barestate-lp/public/quiet-wonder/original-lift.svg" alt="">
+</div></body></html>
